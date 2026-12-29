@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Nour</title>
+<meta name="claude:search" content="An animated love letter in English. Tap a sealed envelope to open it and a handwritten-style paper note slides out, on a deep wine background.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2B0F18;--paper:#FBF6EC;--ink:#3A2028;--env:#C9A58C;--fold:#B98F76;--seal:#8E1F33;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--paper);font-family:'Cormorant Garamond',Georgia,serif}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:hidden}
+#env{position:relative;width:min(100%,340px);height:220px;border:0;padding:0;background:var(--fold);border-radius:6px;cursor:pointer;perspective:800px;transition:transform .8s,opacity .8s;box-shadow:0 20px 40px #0007}
+#env span{position:absolute;display:block}
+.flap{inset:0 0 auto;height:130px;background:var(--env);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:3;filter:brightness(1.08)}
+.front{inset:0;background:var(--env);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2}
+.note{left:16px;right:16px;top:14px;height:190px;background:var(--paper);z-index:1;transition:transform .8s .7s}
+.seal{left:calc(50% - 28px);top:100px;width:56px;height:56px;border-radius:50%;background:var(--seal);color:var(--paper);font:600 2rem/56px 'Dancing Script',cursive;z-index:4;transition:opacity .3s}
+#env.open .flap{transform:rotateX(180deg);z-index:0}
+#env.open .seal{opacity:0}
+#env.open .note{transform:translateY(-120px)}
+#env.gone{transform:translateY(120px);opacity:0}
+#hint{font-style:italic;font-size:1.3rem;margin-top:28px}
+article{width:min(100%,380px);background:var(--paper) repeating-linear-gradient(transparent 0 35px,#3a20281c 35px 36px);color:var(--ink);padding:36px 30px;border-radius:3px;box-shadow:0 20px 50px #0008;font-size:1.4rem;line-height:36px;animation:rise 1s both}
+article p{margin:0 0 36px}
+.sign{font-family:'Dancing Script',cursive;text-align:right;font-size:1.7rem;margin:0}
+@keyframes rise{from{opacity:0;transform:translateY(80px) scale(.9)}}
+#env:focus-visible{outline:2px solid var(--paper);outline-offset:6px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,#env span{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<button id="env" aria-label="Open the letter"><span class="note"></span><span class="front"></span><span class="flap"></span><span class="seal">N</span></button>
+<p id="hint">Tap to open, Nour</p>
+<article id="paper" hidden>
+<p class="sign" style="text-align:left">My Nour,</p>
+<p>I love you more than I know how to say. You’re the first thought of my day and the last one before I sleep.</p>
+<p>With you, my heart feels at home. If I could choose all over again, I’d still choose you, every single time.</p>
+<p class="sign">Yours,<br>Lo2a</p>
+</article>
+</main>
+<script>
+const e=document.getElementById('env'),h=document.getElementById('hint'),p=document.getElementById('paper');
+e.onclick=()=>{
+e.disabled=true;e.classList.add('open');h.hidden=true;
+setTimeout(()=>e.classList.add('gone'),1700);
+setTimeout(()=>{e.hidden=true;p.hidden=false},2500);
+};
+</script>
+</body>
+</html>
